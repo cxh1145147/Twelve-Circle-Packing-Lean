@@ -41,3 +41,9 @@ The first checks eight branch endpoints, the eighth representative's subsquares,
 - `verify/`: standalone Python replays.
 - `evidence/`: exact bottom-row data, axiom audit files and reference build logs. The accepted batch archive contains Lean sources and a checksum; the validation suite compares the relevant sources with the checkout before running Lean.
 - `paper/`: reserved for manuscript material if released later.
+
+## License and citation
+
+The original Lean sources, Python verifiers, and accompanying certificate data in this repository are available under the [MIT License](LICENSE). Dependencies retain their own licenses. The manuscript is not part of this repository.
+
+To cite this proof artifact, use [CITATION.cff](CITATION.cff) and record the commit you used.

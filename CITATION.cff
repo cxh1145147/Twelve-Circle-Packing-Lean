@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this proof artifact, please cite it as follows."
+title: "Twelve-Circle-Packing-Lean"
+type: software
+authors:
+  - name: "Twelve-Circle-Packing-Lean contributors"
+repository-code: "https://github.com/cxh1145147/Twelve-Circle-Packing-Lean"
+license: MIT
