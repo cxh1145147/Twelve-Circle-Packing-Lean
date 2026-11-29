@@ -1,0 +1,118 @@
+Reference run: Lean 4.24.0, Windows, using existing local build caches.
+
+$ lake env lean evidence/n12_seven/Audit.lean
+'PackingResearch.Twelve.BottomGrid.sevenA1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenA2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenA3_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenA4_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenB1_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenB2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenB3_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenA3_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenA4_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenB1_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.sevenB3_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.seven_representatives_force_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.seven_representatives_force_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.seven_exact_strip_at_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.SevenWitness.a3_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.SevenWitness.a4_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.SevenWitness.b1_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.SevenWitness.b3_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.mem_nonemptyFourPatterns_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.nonemptyFourPatterns_length' depends on axioms: [propext]
+'PackingResearch.Twelve.BottomGrid.nonemptyFourPatterns_nodup' depends on axioms: [propext, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.nonempty_four_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.nonempty_four_force_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+
+$ lake env lean evidence/n12_strip_final/Audit.lean
+'PackingResearch.Twelve.five_grid_lines_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.four_grid_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.EmptyGrid.population_of_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.EmptyGrid.oriented_of_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.EmptyGrid.corner_empty_adapter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.EmptyGrid.edge_empty_adapter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.EmptyGrid.center_empty_adapter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.BottomGrid.empty_four_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.BottomGrid.nonempty_four_force_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackingResearch.Twelve.StripResearch.closed_strip_claim_hand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.StripResearch.twelve_optimal_from_hand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PackingResearch.Twelve.StripResearch.twelve_unique_from_hand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+project-import: PackingResearch.Model
+project-import: PackingResearch.Twelve
+project-import: PackingResearch.TwelveLocalization
+project-import: PackingResearch.TwelveStripHand
+project-import: PackingResearch.TwelveFiveHandBottomGeometry
+project-import: PackingResearch.TwelveEmptyPatterns
+project-import: PackingResearch.TwelveFiveHand
+project-import: PackingResearch.TwelveFiveHandBottom
+project-import: PackingResearch.TwelveFiveHandBottomHandoff
+project-import: PackingResearch.TwelveFiveHandBottomGrid01
+project-import: PackingResearch.TwelveFiveHandBottomGrid02
+project-import: PackingResearch.TwelveFiveHandBottomGrid03
+project-import: PackingResearch.TwelveFiveHandBottomGrid04
+project-import: PackingResearch.TwelveFiveHandBottomGrid05
+project-import: PackingResearch.TwelveFiveHandBottomGrid06
+project-import: PackingResearch.TwelveFiveHandBottomGrid07
+project-import: PackingResearch.TwelveFiveHandBottomGrid08
+project-import: PackingResearch.TwelveFiveHandBottomGrid09
+project-import: PackingResearch.TwelveFiveHandBottomGrid10
+project-import: PackingResearch.TwelveFiveHandBottomCases
+project-import: PackingResearch.TwelveFiveHandBottomCoverage
+project-import: PackingResearch.TwelveFiveHandReduction
+project-import: PackingResearch.TwelveEmptyPopulation
+project-import: PackingResearch.TwelveEmptyClassification
+project-import: PackingResearch.TwelveEmptyAdapters
+project-import: PackingResearch.TwelveSevenA12
+project-import: PackingResearch.TwelveSevenB23
+project-import: PackingResearch.TwelveSevenBounds
+project-import: PackingResearch.TwelveSevenCoordinates
+project-import: PackingResearch.TwelveSevenRigidity
+project-import: PackingResearch.TwelveSevenA3LBounds
+project-import: PackingResearch.TwelveSevenA3RBounds
+project-import: PackingResearch.TwelveSevenA4LBounds
+project-import: PackingResearch.TwelveSevenA4RBounds
+project-import: PackingResearch.TwelveSevenB1Bounds
+project-import: PackingResearch.TwelveSeven
+project-import: PackingResearch.TwelveSevenEnumeration
+project-import: PackingResearch.SevenBatchCatalog
+project-import: PackingResearch.SevenBatchGeometry
+project-import: PackingResearch.TwelveEmptyMotions
+project-import: PackingResearch.TwelveEmptyFour
+project-import: PackingResearch.SevenBatchCoverage
+project-import: PackingResearch.SevenBatchCollisions
+project-import: PackingResearch.SevenBatchA1
+project-import: PackingResearch.SevenBatchA2
+project-import: PackingResearch.SevenBatchA3
+project-import: PackingResearch.SevenBatchA4
+project-import: PackingResearch.SevenBatchB1
+project-import: PackingResearch.SevenBatchB2
+project-import: PackingResearch.SevenBatchB3
+project-import: PackingResearch.SevenBatchEighth
+project-import: PackingResearch.TwelveSevenSymmetry
+project-import: PackingResearch.TwelveSevenNonempty
+project-import: PackingResearch.TwelveStripFinal
+Exit code: 0

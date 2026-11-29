@@ -1,0 +1,12 @@
+.lake/
+.venv/
+__pycache__/
+*.pyc
+runs/*
+!runs/.gitkeep
+*.tmp
+.DS_Store
+
+# Keep unpublished manuscript files out of the public artifact.
+/paper/*
+!/paper/README.md

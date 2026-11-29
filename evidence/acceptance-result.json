@@ -1,0 +1,382 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "version.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PackingResearch.TwelveSevenNonempty",
+        "PackingResearch.TwelveSevenWitnesses"
+      ],
+      "exit_code": 0,
+      "log": "seven-build.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "PackingResearch/TwelveSevenNonempty.lean"
+      ],
+      "exit_code": 0,
+      "log": "seven-standalone.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "evidence/n12_seven/Audit.lean"
+      ],
+      "exit_code": 0,
+      "log": "seven-audit.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PackingResearch.TwelveStripFinal"
+      ],
+      "exit_code": 0,
+      "log": "final-build.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "PackingResearch/TwelveStripFinal.lean"
+      ],
+      "exit_code": 0,
+      "log": "final-standalone.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "evidence/n12_strip_final/Audit.lean"
+      ],
+      "exit_code": 0,
+      "log": "final-audit.log",
+      "warnings": []
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "root-build.log",
+      "warnings": []
+    }
+  ],
+  "batch_sha256": "abc96c49ccc451c47e40c4dda235ba983f5000423357f072932176c40725dfeb",
+  "seven-audit": {
+    "PackingResearch.Twelve.BottomGrid.sevenA1_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenA2_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenA3_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenA4_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenB1_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenB2_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenB3_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenA3_bands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenA4_bands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenB1_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.sevenB3_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.seven_representatives_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.seven_representatives_force_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.seven_exact_strip_at_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.SevenWitness.a3_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.SevenWitness.a4_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.SevenWitness.b1_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.SevenWitness.b3_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.mem_nonemptyFourPatterns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.nonemptyFourPatterns_length": [
+      "propext"
+    ],
+    "PackingResearch.Twelve.BottomGrid.nonemptyFourPatterns_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.nonempty_four_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.nonempty_four_force_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final-audit": {
+    "PackingResearch.Twelve.five_grid_lines_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.four_grid_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.EmptyGrid.population_of_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.EmptyGrid.oriented_of_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.EmptyGrid.corner_empty_adapter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.EmptyGrid.edge_empty_adapter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.EmptyGrid.center_empty_adapter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.empty_four_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.BottomGrid.nonempty_four_force_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.StripResearch.closed_strip_claim_hand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.StripResearch.twelve_optimal_from_hand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PackingResearch.Twelve.StripResearch.twelve_unique_from_hand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "transitive_project_modules": [
+    "PackingResearch.Model",
+    "PackingResearch.SevenBatchA1",
+    "PackingResearch.SevenBatchA2",
+    "PackingResearch.SevenBatchA3",
+    "PackingResearch.SevenBatchA4",
+    "PackingResearch.SevenBatchB1",
+    "PackingResearch.SevenBatchB2",
+    "PackingResearch.SevenBatchB3",
+    "PackingResearch.SevenBatchCatalog",
+    "PackingResearch.SevenBatchCollisions",
+    "PackingResearch.SevenBatchCoverage",
+    "PackingResearch.SevenBatchEighth",
+    "PackingResearch.SevenBatchGeometry",
+    "PackingResearch.Twelve",
+    "PackingResearch.TwelveEmptyAdapters",
+    "PackingResearch.TwelveEmptyClassification",
+    "PackingResearch.TwelveEmptyFour",
+    "PackingResearch.TwelveEmptyMotions",
+    "PackingResearch.TwelveEmptyPatterns",
+    "PackingResearch.TwelveEmptyPopulation",
+    "PackingResearch.TwelveFiveHand",
+    "PackingResearch.TwelveFiveHandBottom",
+    "PackingResearch.TwelveFiveHandBottomCases",
+    "PackingResearch.TwelveFiveHandBottomCoverage",
+    "PackingResearch.TwelveFiveHandBottomGeometry",
+    "PackingResearch.TwelveFiveHandBottomGrid01",
+    "PackingResearch.TwelveFiveHandBottomGrid02",
+    "PackingResearch.TwelveFiveHandBottomGrid03",
+    "PackingResearch.TwelveFiveHandBottomGrid04",
+    "PackingResearch.TwelveFiveHandBottomGrid05",
+    "PackingResearch.TwelveFiveHandBottomGrid06",
+    "PackingResearch.TwelveFiveHandBottomGrid07",
+    "PackingResearch.TwelveFiveHandBottomGrid08",
+    "PackingResearch.TwelveFiveHandBottomGrid09",
+    "PackingResearch.TwelveFiveHandBottomGrid10",
+    "PackingResearch.TwelveFiveHandBottomHandoff",
+    "PackingResearch.TwelveFiveHandReduction",
+    "PackingResearch.TwelveLocalization",
+    "PackingResearch.TwelveSeven",
+    "PackingResearch.TwelveSevenA12",
+    "PackingResearch.TwelveSevenA3LBounds",
+    "PackingResearch.TwelveSevenA3RBounds",
+    "PackingResearch.TwelveSevenA4LBounds",
+    "PackingResearch.TwelveSevenA4RBounds",
+    "PackingResearch.TwelveSevenB1Bounds",
+    "PackingResearch.TwelveSevenB23",
+    "PackingResearch.TwelveSevenBounds",
+    "PackingResearch.TwelveSevenCoordinates",
+    "PackingResearch.TwelveSevenEnumeration",
+    "PackingResearch.TwelveSevenNonempty",
+    "PackingResearch.TwelveSevenRigidity",
+    "PackingResearch.TwelveSevenSymmetry",
+    "PackingResearch.TwelveStripFinal",
+    "PackingResearch.TwelveStripHand"
+  ],
+  "source_sha256": {
+    "evidence/n12_seven/Audit.lean": "08765c4ce071467bfb51a4a10c76cb1d06bda0ad183dc1cd112fe4177679ef68",
+    "evidence/n12_strip_final/Audit.lean": "75bdef033dd8874f375bbcd6cd6d85a435828c9a34037355c13c2a7a9ca2211f",
+    "PackingResearch/Model.lean": "a85857fcbaff176ff402d42b877888fe6e2b31f626d1caa1c2e45a0854e21ea1",
+    "PackingResearch/SevenBatchA1.lean": "c3bae66945dfd5d8271baa722e8ef3056088dd9c792977c0d2f5975fcd7698f3",
+    "PackingResearch/SevenBatchA2.lean": "835e1c4fc7e282aeba90dea0c0c580a2aac708915f6eced3c451b1edc414f39c",
+    "PackingResearch/SevenBatchA3.lean": "b837fd02ab301bae289a50f578d175735d4a6ff3bf2a03391c2a867fd3c762d5",
+    "PackingResearch/SevenBatchA4.lean": "af8d4bdbcc25ea2c192da77480d4bfeee7a771d31e2a6332cc52f9ef456f2412",
+    "PackingResearch/SevenBatchB1.lean": "abd3f6db3c56b77e1a5d032c48c5b92723137fc68c38e7a693494ca0273beb65",
+    "PackingResearch/SevenBatchB2.lean": "51f4b4f5eeb5a1838f19d2471f23a114bf53a16322da58f2297f10c43e308ac2",
+    "PackingResearch/SevenBatchB3.lean": "3ca98813a05bbacc149d7aded76dcc8ced5ed1caf8c659200092f10ae39a2f01",
+    "PackingResearch/SevenBatchCatalog.lean": "5520d3e5a909d7cf1b9eb6b067fbfb0de7561065debbcdb8964488cefa7f148b",
+    "PackingResearch/SevenBatchCollisions.lean": "cce5ae0735f9e712ede92ab14bd1d2667e7754a01ff5e1f1821110796b745b65",
+    "PackingResearch/SevenBatchCoverage.lean": "2d74fd0ac2dd4a8d8b66c0ba6b7101bcf09262aa3572de82979ddda688852fb5",
+    "PackingResearch/SevenBatchEighth.lean": "dd597624abda75d3f1bdab8646dae70ec2c9f5c27a01a0008de79aa17ca739cf",
+    "PackingResearch/SevenBatchGeometry.lean": "6cf85bd960c1b73a59881c8a6b4e6c66688f24e7a1d2b10923c1e31948ef049d",
+    "PackingResearch/Twelve.lean": "9e3891609b7e4085f55ae804cffb43de0ab84de0f1fc576185d4af59e2cc4ed1",
+    "PackingResearch/TwelveEmptyAdapters.lean": "72207e36e1d7624f648166a3be4a54873189da6769c52780eb03ee97fbb66829",
+    "PackingResearch/TwelveEmptyClassification.lean": "cdeaa93933180f21e6176c203df18c70bf80c1322aad78ff5283e70b1ca39eef",
+    "PackingResearch/TwelveEmptyFour.lean": "89bfa314e6bc03597e1a0228884deabb12cf248cbacc613d0f7ba0b4ce60fcf4",
+    "PackingResearch/TwelveEmptyMotions.lean": "78b2c896008000271f95df3bc208868b9aaa9a43aeeca3c40fc31a837e0e4fa7",
+    "PackingResearch/TwelveEmptyPatterns.lean": "3140d102620b6735069aa681137ec99fdb27cae3cb34d8e13f2349a8d98eb484",
+    "PackingResearch/TwelveEmptyPopulation.lean": "f41160b04847160b55c75dcd5c1c870388c02b6d5654249882521f365d7ecf71",
+    "PackingResearch/TwelveFiveHand.lean": "646ffd22884f173059c92f43f4f788660e02b6dabd2986cc01c92131a9748f76",
+    "PackingResearch/TwelveFiveHandBottom.lean": "f0eae762e8fe7dcbc5e2a339fd4135c993535919eab182a8699516857e7d123f",
+    "PackingResearch/TwelveFiveHandBottomCases.lean": "06a6d71d7f479b75e8b69647879f861e0b0c3321750d8a265d2b540525b8d51f",
+    "PackingResearch/TwelveFiveHandBottomCoverage.lean": "4ec33b99c557e99e1f60b76cb35b44e263fc9bc5011b62310e9669e2cdef41f1",
+    "PackingResearch/TwelveFiveHandBottomGeometry.lean": "ce3bb13f2a1ff6feca46f2d289a5cc52641fe2c178c3b3c91340f1a673ee1344",
+    "PackingResearch/TwelveFiveHandBottomGrid01.lean": "a3b069af51fbd6f5bd1eee0f5ac3afdd397053a504aa88e703b58a9b29debd14",
+    "PackingResearch/TwelveFiveHandBottomGrid02.lean": "d7ed2250c2dcc15aab48cdc9465d41817497f14d336664cfa4973042acdedeb1",
+    "PackingResearch/TwelveFiveHandBottomGrid03.lean": "778244fe8f1d7916cea3f2ca108dd31e8374186f248aeb55b510518cfca5f555",
+    "PackingResearch/TwelveFiveHandBottomGrid04.lean": "98417f162008d63de039e52e3570bfe59afd38a6ca0ae72533f2d11e020f32d9",
+    "PackingResearch/TwelveFiveHandBottomGrid05.lean": "ed9250cab0617f77935b3a448885bee6d4ef92992f12755301401f4484932a12",
+    "PackingResearch/TwelveFiveHandBottomGrid06.lean": "9438bb986d7f4bd97de926b441056baf78c791058151884beeb243bc516ac3f9",
+    "PackingResearch/TwelveFiveHandBottomGrid07.lean": "31159a3bff7dae8ad806956d30a988b44d6127a4dfa6e72af1773694422c3e41",
+    "PackingResearch/TwelveFiveHandBottomGrid08.lean": "0344174d0850dc5d8e418128f99000b33bd0afe92697bdab6996bf285ccb1c35",
+    "PackingResearch/TwelveFiveHandBottomGrid09.lean": "d10a9559a08fa28c7e5e4a145f73f1fa203cb48e0887375975feefc82944c378",
+    "PackingResearch/TwelveFiveHandBottomGrid10.lean": "963119e707fbf0553ec73e5a8c7c8ce21e99125e05560eb86e4a0fbd6b0fc929",
+    "PackingResearch/TwelveFiveHandBottomHandoff.lean": "aa985c638f2531b4ac444294d8debb3171f0c1fd88578ade8b094c5b735a885a",
+    "PackingResearch/TwelveFiveHandReduction.lean": "a6acbbb52c81e18d77623255bdfbddb6d1cd98c4c73adacd10cf810bdfdd9997",
+    "PackingResearch/TwelveLocalization.lean": "a276a9268902071a7c399b35b2564cec1577a4bd418d019a679b2f33db0e5fa9",
+    "PackingResearch/TwelveSeven.lean": "1f1735e804ac588f613cee173e39fb111012f719d168b88a336ef88bf419210b",
+    "PackingResearch/TwelveSevenA12.lean": "43ba203f9ba0efbde06c966ad92b3a69eaf0db410f66d869c0de0903b2382009",
+    "PackingResearch/TwelveSevenA3LBounds.lean": "e1607880e7d2202e7c6677c35ead5511fb2f81585865767f384182b1d37c6d05",
+    "PackingResearch/TwelveSevenA3RBounds.lean": "448de9fe86eae3bf0fc4cfdaf3f08b256fe3d1d78eaba7c92fc8f1a92e037e02",
+    "PackingResearch/TwelveSevenA4LBounds.lean": "1fa3bf24afe9442de8faed41e536d1fb3565592e1ff7fc9b0e1787386868ff64",
+    "PackingResearch/TwelveSevenA4RBounds.lean": "2614da86b1128ed9d923b073dc76bf53feee0deb95b6bd9877fc3e1d8c0b3a9e",
+    "PackingResearch/TwelveSevenB1Bounds.lean": "9178bc9dc97a4c878d49f7d93a811988e18d711d28b257fd3b8ffd3424d6924a",
+    "PackingResearch/TwelveSevenB23.lean": "d02c701d2a8ba8e4f2136ce9c21940c3624da6db141a1202ff0746ad2d06d099",
+    "PackingResearch/TwelveSevenBounds.lean": "684f803dbb7da7cce54ce8346a4761be7b1ff72218b4b1edba6b48100b6ebde0",
+    "PackingResearch/TwelveSevenCoordinates.lean": "cb85402c28771896b6769442dbd43e42bdaeaedfc2420cd9b230e7605f32df60",
+    "PackingResearch/TwelveSevenEnumeration.lean": "9ff6f34413b8a13ea87992dd9f5145077979f8db7b9c8f0dcd054c69dc6ff821",
+    "PackingResearch/TwelveSevenNonempty.lean": "676e1bbf25aa80054d3f399e2c354d2f008ed6ee9b8463d90d022a4e088d1371",
+    "PackingResearch/TwelveSevenRigidity.lean": "7bcd4f813156c04ff1f129d294aef72d9714cedf246943c500b5b043f3805288",
+    "PackingResearch/TwelveSevenSymmetry.lean": "7af9bf97d13c86b575d974a7fd747f4b37e7de1d794c7e408bf3b23bd41c692c",
+    "PackingResearch/TwelveSevenWitnesses.lean": "95d3f87a58ec0ce79e70e2025d8ce43e5f9cce03b8386c5e617279494bcef2a8",
+    "PackingResearch/TwelveStripFinal.lean": "e6c1d86eab14fc782114c5cda654f7f887d5f8cd90cea683e92617f7132ef5ac",
+    "PackingResearch/TwelveStripHand.lean": "e0484c5f122503dc3bdd4f03aa4a8e8b78612b0355a812fb9ac8e95397644363"
+  }
+}
