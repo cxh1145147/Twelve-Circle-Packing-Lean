@@ -426,7 +426,7 @@ Peikert 等人的路线
 
 \subsubsection{A.1　局部结论与验证方式}\label{a.1-ux5c40ux90e8ux7ed3ux8bbaux4e0eux9a8cux8bc1ux65b9ux5f0f}
 
-以下两表用前缀缩写节省篇幅：\texttt{T}、\texttt{G}、\texttt{S} 分别代表 \texttt{PackingResearch.Twelve}、\texttt{PackingResearch.Twelve.BottomGrid}、\texttt{PackingResearch.Twelve.StripResearch}，不是 Lean 中的别名。只列文件名的 Lean 源文件均在 \texttt{PackingResearch/} 下。
+以下两表用前缀缩写节省篇幅：\texttt{T}、\texttt{G}、\texttt{S} 分别代表 \texttt{PackingResearch.\allowbreak{}Twelve}、\texttt{PackingResearch.\allowbreak{}Twelve.\allowbreak{}BottomGrid}、\texttt{PackingResearch.\allowbreak{}Twelve.\allowbreak{}StripResearch}，不是 Lean 中的别名。只列文件名的 Lean 源文件均在 \texttt{PackingResearch/} 下。
 
 \textbf{表 5　局部结论的验证入口}
 
@@ -457,7 +457,7 @@ B2 不可能；B3 上条带 & \texttt{G.\allowbreak{}sevenB2\_\allowbreak{}impos
 \end{longtable}
 }
 
-五份 Lean 数据文件为 \texttt{TwelveSevenA3LBounds.lean}、\texttt{TwelveSevenA3RBounds.lean}、\texttt{TwelveSevenA4LBounds.lean}、\texttt{TwelveSevenA4RBounds.lean} 和 \texttt{TwelveSevenB1Bounds.lean}；共同的检验规则见 \texttt{TwelveSevenBounds.lean}。取等构型与全局归约分别构建。导入 \texttt{PackingResearch.TwelveSevenWitnesses} 后，\texttt{G.SevenWitness} 下的 \texttt{a3\_attains}、\texttt{a4\_attains}、\texttt{b1\_attains}、\texttt{b3\_attains} 分别给出四个可实现代表的见证，均见 \texttt{TwelveSevenWitnesses.lean}。
+五份 Lean 数据文件为 \texttt{TwelveSevenA3LBounds.lean}、\texttt{TwelveSevenA3RBounds.lean}、\texttt{TwelveSevenA4LBounds.lean}、\texttt{TwelveSevenA4RBounds.lean} 和 \texttt{TwelveSevenB1Bounds.lean}；共同的检验规则见 \texttt{TwelveSevenBounds.lean}。取等构型与全局归约分别构建。导入 \texttt{PackingResearch.\allowbreak{}TwelveSevenWitnesses} 后，\texttt{G.SevenWitness} 下的 \texttt{a3\_attains}、\texttt{a4\_attains}、\texttt{b1\_attains}、\texttt{b3\_attains} 分别给出四个可实现代表的见证，均见 \texttt{TwelveSevenWitnesses.lean}。
 
 \subsubsection{A.2　第 6 节全局证明的依赖项}\label{a.2-ux7b2c-6-ux8282ux5168ux5c40ux8bc1ux660eux7684ux4f9dux8d56ux9879}
 
@@ -482,7 +482,7 @@ Lean 声明
 \endlastfoot
 九点矩形引理；L 形障碍 & \texttt{T.\allowbreak{}nine\_\allowbreak{}in\_\allowbreak{}15x10\_\allowbreak{}has\_\allowbreak{}six\_\allowbreak{}in\_\allowbreak{}half}; \texttt{T.\allowbreak{}no\_\allowbreak{}L\_\allowbreak{}triple\_\allowbreak{}2x2} & \texttt{TwelveFiveHand.\allowbreak{}lean} \\
 全部 195 个底行代表 & \texttt{G.\allowbreak{}all\_\allowbreak{}bottom\_\allowbreak{}grid\_\allowbreak{}representatives\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandBottomCases.\allowbreak{}lean} \\
-底行代表覆盖所有可行编码 & \texttt{G.\allowbreak{}admissible\_\allowbreak{}bottom\_\allowbreak{}grids\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandBottomCoverage.\allowbreak{}lean} \\
+底行代表覆盖所有可行编码 & \texttt{G.\allowbreak{}admissible\_\allowbreak{}bottom\_\allowbreak{}grids\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHand\allowbreak{}BottomCoverage.\allowbreak{}lean} \\
 某行或某列至少五点 & \texttt{T.\allowbreak{}five\_\allowbreak{}grid\_\allowbreak{}lines\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandReduction.\allowbreak{}lean} \\
 归约至每行每列各四点 & \texttt{G.\allowbreak{}four\_\allowbreak{}grid\_\allowbreak{}reduction} & \texttt{TwelveFiveHandReduction.\allowbreak{}lean} \\
 含空格的点数与有向编码 & \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}population\_\allowbreak{}of\_\allowbreak{}empty}; \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}oriented\_\allowbreak{}of\_\allowbreak{}empty} & \texttt{TwelveEmptyPopulation.\allowbreak{}lean}; \texttt{TwelveEmptyClassification.\allowbreak{}lean} \\
@@ -494,7 +494,7 @@ Lean 声明
 \end{longtable}
 }
 
-三种规范空格位置分别由 \texttt{G.EmptyGrid.corner\_empty\_adapter}、\texttt{G.EmptyGrid.edge\_empty\_adapter}、\texttt{G.EmptyGrid.center\_empty\_adapter} 处理，均见 \texttt{TwelveEmptyAdapters.lean}：第一项排除角空；第二项给出竖条带；第三项给出某一轴上的条带。全局归约先证明条带存在，再以条件刚性推出唯一性，不调用项目早期依赖 250 棵证书树的全局唯一性证明。
+三种规范空格位置分别由 \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}corner\_\allowbreak{}empty\_\allowbreak{}adapter}、\texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}edge\_\allowbreak{}empty\_\allowbreak{}adapter}、\texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}center\_\allowbreak{}empty\_\allowbreak{}adapter} 处理，均见 \texttt{TwelveEmptyAdapters.lean}：第一项排除角空；第二项给出竖条带；第三项给出某一轴上的条带。全局归约先证明条带存在，再以条件刚性推出唯一性，不调用项目早期依赖 250 棵证书树的全局唯一性证明。
 
 \subsubsection{A.3　固定版本与复现命令}\label{a.3-ux56faux5b9aux7248ux672cux4e0eux590dux73b0ux547dux4ee4}
 
@@ -509,7 +509,7 @@ Lean 声明
 \end{Highlighting}
 \end{Shaded}
 
-环境为 Python 3.10 或以上版本、Git、elan，且 Lake 可从命令行调用。\texttt{lean-toolchain} 指定 Lean \textbf{4.24.0}；mathlib 为 \textbf{v4.24.0}，提交为 \texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}。\texttt{lake-manifest.json} 锁定九项依赖的具体修订。首次下载工具链与依赖需要联网。若使用相应的 mathlib 预编译缓存，可在克隆目录运行 \texttt{lake\ exe\ cache\ get}，再执行验证。
+环境为 Python 3.10 或以上版本、Git、elan，且 Lake 可从命令行调用。\texttt{lean-toolchain} 指定 Lean \textbf{4.24.0}；mathlib 为 \textbf{v4.24.0}，提交为 \texttt{f897ebcf72cd16f89ab4\allowbreak{}577d0c826cd14afaafc7}。\texttt{lake-manifest.json} 锁定九项依赖的具体修订。首次下载工具链与依赖需要联网。若使用相应的 mathlib 预编译缓存，可在克隆目录运行 \texttt{lake\ exe\ cache\ get}，再执行验证。
 
 最后一条命令依次复算第 4 节的递推、检验底行 195 个代表的证书（247 个闭分支、18,894 行），再运行八条 Lean 验收命令。前两项仅用 Python 标准库，可单独运行。Lean 阶段构建最终模块、单独编译入口文件、检查公理报告；实际导入的项目模块等记录见 \texttt{evidence/n12\_strip\_final/result.json} 及同目录的审计日志。Lean 验收通过对应上述形式化声明；引理 3 的停止轮数及终值由第一项整数复核给出。
 

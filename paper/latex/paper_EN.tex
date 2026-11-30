@@ -142,7 +142,7 @@ Each coordinate axis is partitioned unambiguously into \([0,5]\), \((5,10]\), an
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Representative
+{\small Representative}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Code (bot/mid/top)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
@@ -399,7 +399,7 @@ Conversely, six-point strips also follow retroactively from the known optimality
 
 \subsubsection{A.1. From paper claims to checked declarations}\label{a.1.-from-paper-claims-to-checked-declarations}
 
-In the tables, \texttt{T} expands to \texttt{PackingResearch.Twelve}, \texttt{G} to \texttt{PackingResearch.Twelve.BottomGrid}, and \texttt{S} to \texttt{PackingResearch.Twelve.StripResearch}. These are abbreviations for namespace prefixes, not Lean aliases. Lean files listed by basename are in the directory \texttt{PackingResearch/}. Each declaration names the result actually checked.
+In the tables, \texttt{T} expands to \texttt{PackingResearch.\allowbreak{}Twelve}, \texttt{G} to \texttt{PackingResearch.\allowbreak{}Twelve.\allowbreak{}BottomGrid}, and \texttt{S} to \texttt{PackingResearch.\allowbreak{}Twelve.\allowbreak{}StripResearch}. These are abbreviations for namespace prefixes, not Lean aliases. Lean files listed by basename are in the directory \texttt{PackingResearch/}. Each declaration names the result actually checked.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -428,7 +428,7 @@ Lemma 3: eight stopping values & \texttt{solve} and \texttt{EXPECTED} in \texttt
 \end{longtable}
 }
 
-The five Lean data files are \texttt{TwelveSevenA3LBounds.lean}, \texttt{TwelveSevenA3RBounds.lean}, \texttt{TwelveSevenA4LBounds.lean}, \texttt{TwelveSevenA4RBounds.lean} and \texttt{TwelveSevenB1Bounds.lean}; their common checking rules are proved in \texttt{TwelveSevenBounds.lean}. The equality witnesses are built separately from the final assembly. Import \texttt{PackingResearch.TwelveSevenWitnesses} for \texttt{G.SevenWitness.a3\_attains}, \texttt{a4\_attains}, \texttt{b1\_attains} and \texttt{b3\_attains} (all four in that namespace) in \texttt{TwelveSevenWitnesses.lean}.
+The five Lean data files are \texttt{TwelveSevenA3LBounds.lean}, \texttt{TwelveSevenA3RBounds.lean}, \texttt{TwelveSevenA4LBounds.lean}, \texttt{TwelveSevenA4RBounds.lean} and \texttt{TwelveSevenB1Bounds.lean}; their common checking rules are proved in \texttt{TwelveSevenBounds.lean}. The equality witnesses are built separately from the final assembly. Import \texttt{PackingResearch.\allowbreak{}TwelveSevenWitnesses} for \texttt{G.SevenWitness.a3\_attains}, \texttt{a4\_attains}, \texttt{b1\_attains} and \texttt{b3\_attains} (all four in that namespace) in \texttt{TwelveSevenWitnesses.lean}.
 
 \subsubsection{A.2. Dependencies of the global result in Section 6}\label{a.2.-dependencies-of-the-global-result-in-section-6}
 
@@ -451,7 +451,7 @@ Source file
 \endlastfoot
 Nine-point rectangle; L-shaped obstruction & \texttt{T.\allowbreak{}nine\_\allowbreak{}in\_\allowbreak{}15x10\_\allowbreak{}has\_\allowbreak{}six\_\allowbreak{}in\_\allowbreak{}half}; \texttt{T.\allowbreak{}no\_\allowbreak{}L\_\allowbreak{}triple\_\allowbreak{}2x2} & \texttt{TwelveFiveHand.\allowbreak{}lean} \\
 All 195 bottom-row representatives & \texttt{G.\allowbreak{}all\_\allowbreak{}bottom\_\allowbreak{}grid\_\allowbreak{}representatives\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandBottomCases.\allowbreak{}lean} \\
-Exhaustive bottom-row coverage & \texttt{G.\allowbreak{}admissible\_\allowbreak{}bottom\_\allowbreak{}grids\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandBottomCoverage.\allowbreak{}lean} \\
+Exhaustive bottom-row coverage & \texttt{G.\allowbreak{}admissible\_\allowbreak{}bottom\_\allowbreak{}grids\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHand\allowbreak{}BottomCoverage.\allowbreak{}lean} \\
 Five points in a grid row or column & \texttt{T.\allowbreak{}five\_\allowbreak{}grid\_\allowbreak{}lines\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandReduction.\allowbreak{}lean} \\
 Reduction to four points in every row and column & \texttt{G.\allowbreak{}four\_\allowbreak{}grid\_\allowbreak{}reduction} & \texttt{TwelveFiveHandReduction.\allowbreak{}lean} \\
 Empty-cell occupancy and oriented codes & \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}population\_\allowbreak{}of\_\allowbreak{}empty}; \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}oriented\_\allowbreak{}of\_\allowbreak{}empty} & \texttt{TwelveEmptyPopulation.\allowbreak{}lean}; \texttt{TwelveEmptyClassification.\allowbreak{}lean} \\
@@ -463,7 +463,7 @@ Optimal radius; uniqueness up to symmetry and relabeling & \texttt{S.\allowbreak
 \end{longtable}
 }
 
-For the three canonical empty-cell positions, \texttt{G.EmptyGrid.corner\_empty\_adapter} excludes the corner, \texttt{G.EmptyGrid.edge\_empty\_adapter} gives a vertical strip, and \texttt{G.EmptyGrid.center\_empty\_adapter} gives a strip on one axis. All three are in \texttt{TwelveEmptyAdapters.lean}. The final assembly first obtains a strip, then uses conditional rigidity to deduce uniqueness. The earlier 250-tree global uniqueness proof is not a premise.
+For the three canonical empty-cell positions, \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}corner\_\allowbreak{}empty\_\allowbreak{}adapter} excludes the corner, \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}edge\_\allowbreak{}empty\_\allowbreak{}adapter} gives a vertical strip, and \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}center\_\allowbreak{}empty\_\allowbreak{}adapter} gives a strip on one axis. All three are in \texttt{TwelveEmptyAdapters.lean}. The final assembly first obtains a strip, then uses conditional rigidity to deduce uniqueness. The earlier 250-tree global uniqueness proof is not a premise.
 
 \subsubsection{A.3. Pinned repository and reproduction}\label{a.3.-pinned-repository-and-reproduction}
 
@@ -478,7 +478,7 @@ The companion Git repository is distributed with this paper as the self-containe
 \end{Highlighting}
 \end{Shaded}
 
-Use Python 3.10 or later, Git, and elan with Lake on the executable path. The toolchain is Lean \textbf{4.24.0} (\texttt{lean-toolchain}). Mathlib is \textbf{v4.24.0}, commit \texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}; \texttt{lake-manifest.json} pins all nine dependency revisions. First-time toolchain and dependency downloads need network access. To use the matching precompiled mathlib cache, run \texttt{lake\ exe\ cache\ get} from the clone before verification.
+Use Python 3.10 or later, Git, and elan with Lake on the executable path. The toolchain is Lean \textbf{4.24.0} (\texttt{lean-toolchain}). Mathlib is \textbf{v4.24.0}, commit \texttt{f897ebcf72cd16f89ab4\allowbreak{}577d0c826cd14afaafc7}; \texttt{lake-manifest.json} pins all nine dependency revisions. First-time toolchain and dependency downloads need network access. To use the matching precompiled mathlib cache, run \texttt{lake\ exe\ cache\ get} from the clone before verification.
 
 The last command first replays the Section 4 recurrence, then checks the 195 bottom-row representatives (247 leaves, 18,894 rows), then runs the eight Lean acceptance commands. The two arithmetic replays use only the Python standard library and can be run separately. The Lean stage builds the final module, compiles it independently, checks the axiom reports, and records actual project imports in \texttt{evidence/n12\_strip\_final/result.json} and the adjacent audit logs. Its success certifies the Lean declarations above, not the stopping values of the paper recurrence.
 

@@ -21,6 +21,8 @@ xelatex paper_CN.tex
 xelatex paper_CN.tex
 ```
 
+Both source files were compiled successfully with Tectonic 0.17.0.
+
 The manuscript appendices refer to the original referee bundle. For the GitHub edition, clone this repository instead and use the [reproduction instructions in the root README](../README.md#reproduce). The public proof snapshot predates the manuscript release and is available at commit [eb5418a](https://github.com/cxh1145147/Twelve-Circle-Packing-Lean/tree/eb5418aee6f1305eb01e08ac3fae0d735d63e3cc).
 
 论文附录提到原审稿 bundle。使用 GitHub 版时直接克隆本仓库，按[仓库首页的说明](../README.md#reproduce)运行复核程序；正文发布前的公开证明快照固定在上述提交。
