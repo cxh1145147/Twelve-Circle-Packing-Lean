@@ -2,7 +2,14 @@
 
 Lean 4 formalization and exact arithmetic certificates for six-point strips in twelve-point configurations in a square.
 
-本仓库提供十二点六点条带问题的 Lean 形式化、精确算术证书和复现程序。论文全文暂未纳入仓库。
+本仓库提供十二点六点条带问题的 Lean 形式化、精确算术证书和复现程序。中英文论文及其源稿见 [paper/](paper/README.md)。
+
+## Paper / 论文
+
+- English ([PDF](paper/paper_EN.pdf), [Markdown](paper/source/paper_EN.md), [LaTeX](paper/latex/paper_EN.tex)).
+- 中文 ([PDF](paper/paper_CN.pdf), [Word](paper/source/paper_CN.docx), [Markdown](paper/source/paper_CN.md), [LaTeX](paper/latex/paper_CN.tex)).
+
+See [paper/README.md](paper/README.md) for version notes and build commands.
 
 ## Results
 
@@ -40,10 +47,10 @@ The first checks eight branch endpoints, the eighth representative's subsquares,
 - `PackingResearch/`: Lean proof sources and the finite tables used by Lean.
 - `verify/`: standalone Python replays.
 - `evidence/`: exact bottom-row data, axiom audit files and reference build logs. The accepted batch archive contains Lean sources and a checksum; the validation suite compares the relevant sources with the checkout before running Lean.
-- `paper/`: reserved for manuscript material if released later.
+- `paper/`: English and Chinese manuscript PDFs, editable sources, and figure assets.
 
 ## License and citation
 
-The original Lean sources, Python verifiers, and accompanying certificate data in this repository are available under the [MIT License](LICENSE). Dependencies retain their own licenses. The manuscript is not part of this repository.
+The original Lean sources, Python verifiers, and accompanying certificate data in this repository are available under the [MIT License](LICENSE). Dependencies retain their own licenses. This software license does not apply to the manuscript files under `paper/`.
 
 To cite this proof artifact, use [CITATION.cff](CITATION.cff) and record the commit you used.

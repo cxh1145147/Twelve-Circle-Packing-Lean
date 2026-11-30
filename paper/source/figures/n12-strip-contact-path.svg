@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="275" viewBox="0 0 400 275" role="img" aria-labelledby="title desc">
+  <title id="title">A3 的十二个点与反射接触路径</title>
+  <desc id="desc">从左下角向右上方出发，折线在六个边界点反射，经过所有十二点。左侧着色带宽为五。数字是 A3 横距较大半支的原点号。</desc>
+  <rect x="81" y="26" width="75" height="225" fill="#e1eef4"/>
+  <path d="M156 26v225 M231 26v225 M81 101h225 M81 176h225" stroke="#9caeb5" fill="none" stroke-dasharray="3 4"/>
+  <rect x="81" y="26" width="225" height="225" fill="none" stroke="#28363d" stroke-width="1.4"/>
+  <path d="M81 251 L156 206 L231 161 L306 116 L231 71 L156 26 L81 71 L156 116 L231 161 L306 206 L231 251 L156 206 L81 161 L156 116 L231 71 L306 26" stroke="#286c81" stroke-width="1.8" fill="none"/>
+  <g fill="#183840"><circle cx="81" cy="251" r="3.8"/><circle cx="156" cy="206" r="3.8"/><circle cx="231" cy="251" r="3.8"/><circle cx="306" cy="206" r="3.8"/><circle cx="81" cy="161" r="3.8"/><circle cx="156" cy="116" r="3.8"/><circle cx="231" cy="161" r="3.8"/><circle cx="306" cy="116" r="3.8"/><circle cx="81" cy="71" r="3.8"/><circle cx="156" cy="26" r="3.8"/><circle cx="231" cy="71" r="3.8"/><circle cx="306" cy="26" r="3.8"/></g>
+  <g fill="#152b34" font-family="Arial,sans-serif" font-size="13" text-anchor="middle"><text x="70" y="264">0</text><text x="156" y="196">1</text><text x="231" y="267">2</text><text x="320" y="212">3</text><text x="69" y="166">4</text><text x="156" y="108">5</text><text x="231" y="152">6</text><text x="320" y="121">7</text><text x="69" y="76">8</text><text x="156" y="19">9</text><text x="231" y="61">10</text><text x="319" y="23">11</text></g>
+</svg>

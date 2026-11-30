@@ -7,6 +7,10 @@ runs/*
 *.tmp
 .DS_Store
 
-# Keep unpublished manuscript files out of the public artifact.
-/paper/*
-!/paper/README.md
+# LaTeX build output; the release PDFs live directly under paper/.
+/paper/latex/*.aux
+/paper/latex/*.log
+/paper/latex/*.out
+/paper/latex/*.pdf
+/paper/latex/*.xdv
+/paper/latex/*.synctex.gz

@@ -1,0 +1,524 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{FandolSong-Regular}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{正方形中十二个分离点的六点条带：七类有向格局的分类与刚性}\label{ux6b63ux65b9ux5f62ux4e2dux5341ux4e8cux4e2aux5206ux79bbux70b9ux7684ux516dux70b9ux6761ux5e26ux4e03ux7c7bux6709ux5411ux683cux5c40ux7684ux5206ux7c7bux4e0eux521aux6027}
+
+［作者姓名，按署名顺序填写］
+
+（［单位，省市，邮政编码］）\footnote{基金项目：［项目名称和编号；无资助则据实填写］。作者简介：［姓名、出生年及刊方要求的简介信息、职称、学位、研究方向］。通讯作者：［姓名、电子邮箱］。}
+
+\textbf{摘要}　设闭正方形 \([0,15]^2\) 内十二个点的两两平方距离均不小于 \(34\)。将正方形等分为九格。若九格均非空且每行、每列各含四点，则有六个点在同一坐标轴上的投影落入一个长为 \(5\) 的闭区间。我们从 \(48\) 个有向占位格局中排除 \(14\) 个有顶点冲突的格局，再按正方形的对称将其余 \(34\) 个归为八类。四点障碍排除其中一类；在余下七类中，三类不可能，四类可明确给出条带内六点的原编号。证明采用精确有理算术，是确定性的计算机辅助证明。独立整数复核程序检验正文的递推界；一条含十五条接触边的反射折线将误差界转化为精确定位。Lean 通过局部几何论证及另一组证书证明同一条带定理，不逐行检验正文递推表。结合五点行列与含空格情形，由此重新得到正方形内十二个等圆的已知最优半径，以及在正方形对称和重编号意义下的唯一性。文末与 Peikert 等人的计算机辅助证明作比较。
+
+\textbf{关键词}　圆装填；离散几何；局部刚性；计算机辅助证明；形式化验证
+
+\textbf{MR（2010）主题分类号}　52C15　　\textbf{中图分类号}　O187
+
+\textbf{SIX-POINT STRIPS FOR TWELVE SEPARATED POINTS IN A SQUARE: CLASSIFICATION AND RIGIDITY OF SEVEN ORIENTED PATTERNS}
+
+［作者姓名全拼，姓在前］
+
+［Affiliation, city, postal code, China or other country］
+
+\textbf{Abstract.} Let twelve points lie in the closed square \([0,15]^2\) with pairwise squared Euclidean distance at least \(34\). Partition the square into nine \(5 \times 5\) cells. We prove that if all nine cells are nonempty and every row and column contains four points, then six distinct points project onto one of the coordinate axes within a closed interval of width \(5\). The proof starts from \(48\) oriented occupancy patterns, eliminates \(14\) by shared-vertex conflicts, and reduces the remaining \(34\) under the symmetries of the square to eight representatives. One representative is excluded by a four-point obstruction; of the remaining seven, three yield contradictions and four exhibit explicit six-point witnesses. This is a deterministic computer-assisted proof with exact rational arithmetic. An independent integer verifier checks the recurrence displayed in Section 4; a fifteen-edge contact path turns its error bounds into exact positions. Lean proves the same strip theorem by a different route, using local geometric arguments and alternative certificates. It does not check the displayed recurrence tables row by row. We conclude by explaining how this theorem combines with the five-point row/column and empty-cell cases to recover the known optimal radius and uniqueness, up to square symmetries and relabeling, for twelve congruent disks in a square, and we compare our approach with the computer-assisted proof of Peikert et al.
+
+\textbf{Keywords:} circle packing; discrete geometry; local rigidity; computer-assisted proof; formal verification
+
+\subsection{1　问题、编号与主定理}\label{ux95eeux9898ux7f16ux53f7ux4e0eux4e3bux5b9aux7406}
+
+称 \(S\) 是一条宽 \(w\) 的\textbf{竖条带的六点见证}，若 \(S\subseteq\{0,\ldots,11\}\)，\(|S|=6\)，且对某个 \(a\)，所有 \(i\in S\) 都有 \(a\le x_i\le a+w\)；水平条带改用 \(y_i\)。写 \(P_i=(x_i,y_i)\)，全篇假设
+
+\[P_i\in[0,15]^2,\qquad \lVert P_i-P_j\rVert_2^2\ge34\quad(i\ne j).\]
+
+每轴以 \([0,5],(5,10],(10,15]\) 唯一分带。格 \((c,r)\) 的左下角是 \((5c,5r)\)，\(c,r=0,1,2\)。下文几何只使用\textbf{闭}盒：因此定理也适用于已经给出格标签、仅满足闭盒界的配置。点号依底行至顶行、每行从左到右排列；同格双点按横坐标从小到大排列。允许点在格线上，也允许点对恰好接触。
+
+\textbf{定理 1（无空格六点定位）。} 在九格均非空、每行每列均有四点的情形，存在宽 \(5\) 的水平或竖直六点条带。具体地，记 \(S=\{0,1,4,5,8,9\}\)、\(U=\{0,1,2,3,4,6\}\)、\(V=\{0,1,2,3,4,5\}\)、\(T=\{5,7,8,9,10,11\}\)。下表列出八个代表在\textbf{本代表原编号}上的结论。A3、A4 令 \(h=x_6-x_5,\ v=|y_6-y_5|\)。
+
+\textbf{表 1　无空格代表与具名见证。}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.22}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+代表
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+编码（底／中／顶）
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+轨道大小
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+结论
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & \texttt{112/\allowbreak{}121/\allowbreak{}211} & 2 & 不可能 \\
+A2 & \texttt{112/\allowbreak{}121/\allowbreak{}311} & 4 & 不可能 \\
+A3 & \texttt{112/\allowbreak{}131/\allowbreak{}211} & 2 & \(h\ge v\) 时 \(x(S)\subset[0,5]\)；\(h\le v\) 时 \(y(U)\subset[0,5]\) \\
+A4 & \texttt{113/\allowbreak{}121/\allowbreak{}311} & 2 & \(h\ge v\) 时 \(x(S)\subset[0,5]\)；\(h\le v\) 时 \(y(V)\subset[0,5]\) \\
+B1 & \texttt{112/\allowbreak{}211/\allowbreak{}131} & 8 & \(x(S)\subset[0,5]\) \\
+B2 & \texttt{112/\allowbreak{}311/\allowbreak{}131} & 4 & 不可能 \\
+B3 & \texttt{113/\allowbreak{}211/\allowbreak{}131} & 8 & \(y(T)\subset[10,15]\) \\
+第八代表 & \texttt{113/\allowbreak{}311/\allowbreak{}131} & 4 & 不可能 \\
+\end{longtable}
+}
+
+符号 \(x(S)\) 指这些点的横坐标集合。表中四种可实现代表均有满足指定闭盒的配置取到所示区间的两个端点。事实上，宽度 \(5\) 对六点不能再减小：把高度区间分成五段，每段长 \(3\)，任意六点必有两点纵距至多 \(3\)，于是横距至少 \(\sqrt{34-3^2}=5\)。换轴即得纵跨度的同一下界。
+
+\subsection{2　有限分类与第八个代表的排除}\label{ux6709ux9650ux5206ux7c7bux4e0eux7b2cux516bux4e2aux4ee3ux8868ux7684ux6392ux9664}
+
+若两点同在一个 \(5\times5\) 格中，一轴差的绝对值至多 \(5\)，另一轴差便至少为 \(\sqrt{34-25}=3\)。三点不可能同格，否则按横坐标排序会有两个至少为 \(3\) 的间隔。双点格中左点的局部横坐标在 \([0,2]\)，右点在 \([3,5]\)，两点的局部纵坐标一个在 \([0,2]\) 中，另一个在 \([3,5]\) 中。于是以 \texttt{1} 表示单点全格；\texttt{2} 表示左下---右上；\texttt{3} 表示左上---右下。每个角盒都是边长 \(2\) 的闭正方形。
+
+一行的三格均非空而总点数为四，故一格含两点，另两格各含一点。列的同一条件说明三个双点格的位置是一张排列矩阵。三行选列有 \(3!\) 种，三个斜向各二选一，共 \(48\) 种。若两个不同双点格占用同一格顶点，则分配到该顶点所邻角盒的两个点在两轴上的差均至多 \(4\)，平方距离至多 \(32<34\)。其余类型的分类可以用如下小表算法逐项重建，无需点坐标：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  令 \(\pi\) 走遍 \(0,1,2\) 的排列，\(b_r\) 独立取 \(0,1\)。在 \((c,r)=(\pi(r),r)\) 写 \(2+b_r\)，并登记两个顶点 \((c,r+b_r),(c+1,r+1-b_r)\)。
+\item
+  六个登记值有重复就删除。否则取恒等或换轴，再独立反射两轴，共八个动作；在九位字符串中取这八个像的字典序最小者作为键。单轴反射交换 \texttt{2}、\texttt{3}，转置及双轴反射保持斜向代码。
+\item
+  按键计数得到表 1 第三列：\(2+4+2+2+8+4+8+4=34\)。例如 A1 的另一个像是 \texttt{311/131/113}；其余 \(48-34=14\) 个已由顶点冲突排除。
+\end{enumerate}
+
+方形对称作用在\textbf{已标记的盒及其中的点}上。转置下降斜向的格时，旧右点成为新左点；单轴反射也须依变换后的盒重排。这给出十二点的一个置换。因此代表的条带可逆运回原点号。若某轴作 \(z\mapsto15-z\)，区间 \([a,a+w]\) 的原像是 \([15-a-w,15-a]\)。全程不用在反射后重新判定格线上点的归属。
+
+\textbf{第八代表的四点障碍。} 交换横纵轴，取原编号 \(6,5,10,2\)，分别记作 \(p,A,B,C\)。读盒可得 \(p\in[5,10]^2\)，而其余三盒依次是 \([5,7]\times[3,5]\)、\([10,12]\times[8,10]\)、\([3,5]\times[10,12]\)。把所有坐标乘二，将中心盒分成边长一的小格。对小格 \([i,i+1]\times[j,j+1]\) 和任一放大后的邻盒 \([l,h']\times[d,u]\)，二者任意点的平方距离至多
+
+\[D=\max(|i+1-l|,|i-h'|)^2+\max(|j+1-d|,|j-u|)^2.\]
+
+对三个邻盒取 \(D\) 的最小值，再在该行十个横向小格（\(i=10,\ldots,19\)）中取最大。依 \(j=10,\ldots,19\) 得 \(125,117,113,113,117,125,128,113,109,106\)。所有值均小于 \(4\cdot34=136\)。也就是说，不论 \(p\) 在哪个小格，总有一个邻点与它过近。这完成第八行；下文处理另外七行。
+
+\subsection{3　等号机制：一条有十五步的反射折线}\label{ux7b49ux53f7ux673aux5236ux4e00ux6761ux6709ux5341ux4e94ux6b65ux7684ux53cdux5c04ux6298ux7ebf}
+
+候选点集写作 \(Q=\{(5a,3b):0\le a\le3,\ 0\le b\le5,\ a+b\equiv0\pmod2\}\)，其中 \(a,b\) 为整数。同层两点横距 \(10\)；相邻层横距至少 \(5\)、纵距 \(3\)；隔两层以上时纵距至少 \(6\)。故最小平方距离恰为 \(34\)。
+
+\textbf{引理 2（局部刚性）。} 给 \(Q\) 的十二点固定编号，记作 \(Q_i\)。若 \(r=\max_i\lVert P_i-Q_i\rVert_\infty<1/20\)，则所有 \(P_i=Q_i\)。结论在方形对称和重编号下不变。
+
+\begin{figure}
+\centering
+\includegraphics[width=0.57\linewidth,height=\textheight,keepaspectratio]{figures/n12-strip-contact-path.png}
+\caption{图 1　A3 在 \(h\ge v\) 分支上的原编号。阴影是横坐标从 0 到 5 的六点带；从点 0 向点 1 出发，在壁上反射，十五条线段依次走到点 11。}
+\end{figure}
+
+\textbf{证明。} 用格坐标 \((a,b)\) 书写折线（实际边向量是 \((\pm5,\pm3)\)）：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{(0,0) (1,1) (2,2) (3,3) (2,4) (1,5) (0,4) (1,3)}
+\NormalTok{(2,2) (3,1) (2,0) (1,1) (0,2) (1,3) (2,4) (3,5)}
+\end{Highlighting}
+\end{Shaded}
+
+写 \(d_i=P_i-Q_i\)。逐边展开 \(34\le\lVert Q_j-Q_i+d_j-d_i\rVert^2\)，记 \(e=Q_j-Q_i\)，得到 \(e\cdot d_j\ge e\cdot d_i-4r^2\)。沿直线过内点不改变投影；在右壁反射，横分量由 \(+5\) 变为 \(-5\)，因 \(d_x\le0\)，出边投影反比入边大或相等。其余三壁同理。起点的投影非负，终点的投影非正。从两端各计至多十五步，每个边端的投影都落在 \([-60r^2,60r^2]\)。
+
+四个内点各经过两次，每次沿一种斜率直行；六个非角边界点各经过一次，在每处反射时入边与出边的斜率相反。故在这些点上，\(5d_x+3d_y\) 与 \(5d_x-3d_y\) 的绝对值均至多 \(60r^2\)。两端角点虽各只有一个投影，但其中两项同号。相加减或利用同号，均得 \(|d_x|\le12r^2,\ |d_y|\le20r^2\)。于是 \(r\le20r^2\)；与 \(r<1/20\) 合用便有 \(r=0\)。\(\square\)
+
+\subsection{4　七类有向格局的统一证明}\label{ux4e03ux7c7bux6709ux5411ux683cux5c40ux7684ux7edfux4e00ux8bc1ux660e}
+
+\textbf{本节计算的验证范围。} 下述递推取 \(H=1000\)，八个分支各迭代至多 \(41\) 轮，四个未被排除的分支分别得到 \(R=33,37,42,26\)。这些数值由 \texttt{verify/verify\_n12\_seven.py} 以整数算术复核。Lean 对 A1、A2、B2、B3 直接作局部几何论证；对 A3、A4、B1 则使用比例为 \(120000\) 的五份表，分支条件也不同。两条路线证明同一条带结论；引理 3 的逐行数值和停止轮数属于正文路线。
+
+A3、A4 中转置方形并按格重排，编码不变，且 \(h,v\) 互换。只需算 \(h\ge v\) 的闭半支；另一支由转置处理。B1 按 \(x_6\le8\) 与 \(x_6\ge8\) 分支。四个要定位的分支使用下列参考位置 \(L=(L_i)\)，各行按原编号 \(0\) 至 \(11\) 排列。表中的坐标是测量误差的\textbf{参照}，不作为点必须靠近它的假设。
+
+\textbf{表 2　定位分支所用的参考坐标（按原编号排列）}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.39}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.39}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+分支
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+横坐标序列
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+纵坐标序列
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A3（\(h\ge v\)）；B1（\(x_6\ge8\)） & 0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15,\allowbreak{}0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15,\allowbreak{}0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15 & 0,\allowbreak{}3,\allowbreak{}0,\allowbreak{}3,\allowbreak{}6,\allowbreak{}9,\allowbreak{}6,\allowbreak{}9,\allowbreak{}12,\allowbreak{}15,\allowbreak{}12,\allowbreak{}15 \\
+A4（\(h\ge v\)） & 0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15,\allowbreak{}0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15,\allowbreak{}0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15 & 3,\allowbreak{}0,\allowbreak{}3,\allowbreak{}0,\allowbreak{}9,\allowbreak{}6,\allowbreak{}9,\allowbreak{}6,\allowbreak{}15,\allowbreak{}12,\allowbreak{}15,\allowbreak{}12 \\
+B3 & 3,\allowbreak{}9,\allowbreak{}12,\allowbreak{}15,\allowbreak{}0,\allowbreak{}3,\allowbreak{}6,\allowbreak{}15,\allowbreak{}0,\allowbreak{}6,\allowbreak{}9,\allowbreak{}12 & 0,\allowbreak{}0,\allowbreak{}5,\allowbreak{}0,\allowbreak{}5,\allowbreak{}10,\allowbreak{}5,\allowbreak{}10,\allowbreak{}15,\allowbreak{}15,\allowbreak{}10,\allowbreak{}15 \\
+\end{longtable}
+}
+
+三行的无标号点集分别是 \(Q\)、它在 \(y=15/2\) 的镜像、它在 \((x,y)\mapsto(y,15-x)\) 下的像。以下算术引理的作用仅为排除不可能的闭盒，或把最大误差压到 \(1/20\) 以下。
+
+\textbf{引理 3（有限有理定位）。} 令 \(H=1000\)，下列差及误差界均以 \(1/H\) 为单位。对存在参考位置的分支，表末的 \(R\) 满足 \(H\max_i\lVert P_i-L_i\rVert_\infty\le R\)。
+
+\textbf{表 3　正文递推的停止轮数与终值}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.21}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.69}}@{}}
+\toprule\noalign{}
+分支 & 轮数 & 结论 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & 5 & 点 \(5,6\) 的两轴差绝对值均至多 3862。 \\
+A2 & 7 & 递推给出对角元 \(U_{(1,0)}(9,9)=-16\)。 \\
+A3，\(h\ge v\) & 30 & \(R=33\)。 \\
+A4，\(h\ge v\) & 41 & \(R=37\)。 \\
+B1，\(x_6\le8\) & 8 & 点 \(2,3\) 的横差在 \([3000,3508]\)，纵差绝对值至多 4351。 \\
+B1，\(x_6\ge8\) & 24 & \(R=42\)。 \\
+B2 & 7 & 递推给出对角元 \(U_{(1,1)}(6,6)=-318\)。 \\
+B3 & 11 & \(R=26\)。 \\
+\end{longtable}
+}
+
+\textbf{证明（给出整张计算表的递推定义）。} 置 \(z_i=HP_i\)，另置 \(z_{12}=0\)，它只用于记录绝对位置。方向依次为 \((1,0),(0,1),(1,1),(1,-1),(5,3),(5,-3),(3,5),(3,-5)\) 及依同次序取负的八个方向。用整数 \(U_e(i,j)\) 表示 \(e\cdot(z_j-z_i)\) 的上界。初值是放大后第 \(j\) 盒在 \(e\) 上的最大投影加上第 \(i\) 盒在 \(-e\) 上的最大投影；同点置零。长方形的最大投影按两个坐标分别选端点即可。B1 把第 6 盒沿 \(x=8\) 截成相应闭盒。A3 的中心双点下降，A4 的中心双点上升；故 \(h\ge v\) 分别给方向 \((-1,-1)\)、\((-1,1)\) 在点对 \((5,6)\) 的上界零，同时写入交换两点的反向界。
+
+每轮先完成第 1 步，再按字典序遍历 \(i<j\)。对每个点对，依次完成第 2---4 步后才处理下一对。各层循环的指标均按升序取值。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  对每个方向，依次用 \(p=0,\ldots,12\) 中转，对所有 \(i,j\) 原位更新 \(U_e(i,j)\gets\min(U_e(i,j),U_e(i,p)+U_e(p,j))\)。这是投影相加。若对角元负，即为矛盾。
+\item
+  复制此点对的十六个界。若同一投影的上下界倒置，则矛盾。对真实点对，依横轴、纵轴次序处理。若本轴差在 \([l,h']\)，另一轴绝对差至多 \(m\)，置 \(g=\lfloor\sqrt{\max(0,34H^2-m^2)}\rfloor\)，则本轴绝对差至少 \(g\)。两条严格分支条件均用更新前的 \(l,h'\) 判定。
+
+  \[l>-g\ \Longrightarrow\ l\gets\max(l,g),\qquad h'<g\ \Longrightarrow\ h'\gets\min(h',-g).\]
+
+  若两条条件同时成立，则矛盾。严格不等式保留 \(l=-g\) 时的负端点候选与 \(h'=g\) 时的正端点候选，两端点仍须满足其余约束。处理纵轴时使用横轴更新后的界。
+\item
+  令 \(w=z_j-z_i\)，以更新后的两轴端点为 \([a,b],[c,d]\)。由于 \(w_x^2\le(a+b)w_x-ab\)，纵轴同理，真实点对满足新的割线不等式
+
+  \[(-a-b,-c-d)\cdot w\le -34H^2-ab-cd.\]
+\item
+  遍历两条不同方向投影行组成的无序对（每对一次），或一条投影行与割线，写作 \(e\cdot w\le s, f\cdot w\le t\)。对每个目标方向 \(k\)，若 \(\det(e,f)\ne0\)，计算 \(\lambda=\det(k,f)/\det(e,f)\)、\(\mu=\det(e,k)/\det(e,f)\)。仅当二者非负时，以 \(\lceil\lambda s+\mu t\rceil\) 收紧 \(U_k(i,j)\)。这是因为 \(k=\lambda e+\mu f\)；向上取整只放宽上界，\textbf{没有}假设真实坐标是整数。同一点对的所有组合先读取第 2 步结束时的界，取最小后同时写回，并设置 \(U_{-k}(j,i)=U_k(i,j)\)。含辅助原点的点对只合成原有方向行，不作距离推断。
+\end{enumerate}
+
+例如 B1 右支的双点 \(2,3\)，初始横纵差都在 \([1000,5000]\)，另一坐标差的绝对值至多 \(5000\)，故距离约束 先将两下端提升到 \(3000\)。割线为 \(-8000w_x-8000w_y\le-64000000\)。把它乘 \(5/8000\) 再加 \(2w_x\le10000\)，即得 \(-3w_x-5w_y\le-30000\)。每一次更新都有这样的有理推导。
+
+对有参考表的分支，每轮末取两坐标轴单位向量 \(e\)，计算
+
+\[R=\max_{i,e}\{U_e(12,i)-H e\cdot L_i,\quad H e\cdot L_i+U_e(i,12)\}.\]
+
+依以上初值和次序，首次矛盾或首次 \(20R<H\) 的读数即引理 3 表。计算只需表中所列的有限轮次。随文的整数复核器可逐行展开中转点、割线端点及两个乘子。Lean 用附记所列的局部几何与替代证书证明同一无空格条带结论。\(\square\)
+
+\textbf{完成定理 1。} 对 A1 有 \(2(3862)^2<34H^2\)；A2 和 B2 得到负的对角上界，而在任何可行配置中 \(0=e\cdot(z_i-z_i)\le U_e(i,i)\)；B1 左支有 \(3508^2+4351^2<34H^2\)。这些都是严格矛盾。其余四行有 \(R\le42<50=H/20\)，由引理 2 得 \(P_i=L_i\)。逐列读取参考表就得到 A3、A4、B1 的 \(x(S)\) 和 B3 的 \(y(T)\)。当 \(h\le v\) 时先换轴：新坐标中的竖条带 \(0\le x'\le5\) 拉回为原坐标中的横条带 \(0\le y\le5\)。在 A3 中，中心双点的斜率为负，换轴后左右次序颠倒，故原编号集合为 \(U\)；在 A4 中，斜率为正，次序不变，故为 \(V\)。参考表的点确实都落在所列闭盒内，且是 \(Q\) 的等距像，故各取等构型可实现。第 2 节将结论运回每个编码。\(\square\)
+
+\subsection{5　一项不依赖长表的检验：A1 与 A2 的共同余量}\label{ux4e00ux9879ux4e0dux4f9dux8d56ux957fux8868ux7684ux68c0ux9a8ca1-ux4e0e-a2-ux7684ux5171ux540cux4f59ux91cf}
+
+这两类失败的原因也能从两个双点格直接读出。同行点的横距至少为 \(3\)，同列点的纵距至少为 \(3\)。双点格内两个绝对差 \(s,t\in[3,5]\) 满足 \(34\le s^2+t^2\le8(s+t)-30\)，故 \(s+t\ge8\)。考虑下列四对同侧偏移量：
+
+\[ (y_1,y_2),\quad(15-x_3,15-x_7),\quad(x_1-5,x_5-5),\quad(10-y_6,10-y_7). \]
+
+令 \(M\) 为八者最大值。双点角盒中的四项至多 \(2\)；另外四项由同行或同列的连续两步得 \(y_1\le4,\ x_7\ge11,\ x_1\le9,\ y_7\ge6\)。所以 \(M\le4\)。每对的正交轴差至少 \(F=\sqrt{34-M^2}\)；方向由格序确定，依次给 \(x_2-x_1,y_7-y_3,y_5-y_1,x_7-x_6\ge F\)。对右下双点 \(2,3\) 和中心双点 \(5,6\) 分别代入 \(s+t\ge8\)，得到
+
+\[\begin{aligned}
+(x_1-5)+(10-y_7)+y_2+(15-x_3)&\le12-2F,\\
+y_1+(15-x_7)+(x_5-5)+(10-y_6)&\le12-2F.
+\end{aligned}\]
+
+八项非负，所以 \(M\le12-2F\)。平方得 \(5M^2-24M+8\ge0\)，而这个凸二次式在 \(1/2\) 和 \(4\) 处均为负，故 \(M<1/2\)、\(F>29/5\)。
+
+在 A1，\(x_0,x_4<5/2\)，\(x_8\le2\)。故 \(0,4,8\) 的两步纵距均大于 \(21/4\)，因为 \((5/2)^2+(21/4)^2<34\)。由 \(y_8\le12\) 得 \(y_0<3/2\)。点 \(0,1\) 的平方距离小于 \((11/2)^2+(3/2)^2<34\)。在 A2，\(y_5>29/5,\ x_6<46/5\)。由 \(M<1/2\) 得 \(x_5<11/2, y_6>19/2\)；又 \(P_9\in[3,5]\times[10,12]\)，故点 \(5,9\) 的横距与点 \(6,9\) 的纵距各至多 \(5/2\)，正交距均大于 \(26/5\)；于是 \(y_9>11,\ x_9<4\)。但 \(P_8\in[0,2]\times[13,15]\)，故 \(\lVert P_9-P_8\rVert^2<32\)。这给出两个独立的纸面矛盾。
+
+\subsection{6　与全局十二圆问题的衔接}\label{ux4e0eux5168ux5c40ux5341ux4e8cux5706ux95eeux9898ux7684ux8854ux63a5}
+
+本节说明推论所用的另外两个几何结果；第 1--5 节的定理并不以它们为前提。设 \(W=5+1/6000\)。\textbf{五点行列定理}说任一行或任一列只要含有至少五点，就已经有某轴上的宽度至多为 \(W\) 的六点条带。其底行证明另有 \(195\) 个反射代表的有理不等式证书。若两轴均无这样的条带，则每带至多四点；总数十二迫使每行每列恰四点。
+
+此时若有空格，空格所在的行和列其余格必全为双点格。两个空格必分属不同行列，且迫使第三个空格出现；这时空格构成一个排列，余下六格全双。几何上每个 \(2\times2\) 块至多容纳两个双点格（L 形三双点排除引理）。在假设有三个空格的情形下，每一块因而至少有两个空格。按块重复计数，空格出现的总次数至少为八。若中心为空，两角空格加中心总计 \(1+1+4=6\) 次；中心非空时三空格至多各出现两次。故空格唯一，另四个不同行也不同列于它的格各有一点。对九个可能的空格位置中的每一个，四个双点格各有两种斜向，即 \(144\) 编码。\textbf{含空格几何定理}排除角空，并分别在边中空和中心空给出条带。无空格由定理 1 处理。两个引用定理的完整源码及五点证书随文保存；\(195,144,48\) 分别数不同对象，不能当作同一阶段的搜索树大小。
+
+五点行列定理和含空格定理在此作为辅助定理使用。附录列出其 Lean 声明、源码文件及统一验证命令；这里说明它们最后一步的证明及计算规模。
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{五点底行。} 在无条带的反设下，任意相邻两带合计至多八点（九点矩形引理）。底行人数恰五，行点数只能是 \((5,2,5)\) 或 \((5,3,4)\)；列点数只能是 \((4,4,4),(5,2,5),(5,3,4),(4,3,5)\)。按点数、共顶点及 L 形限制筛九位编码，分别剩 160 和 222 项；左右反射后分别为 82 和 113 类。195 个代表中 148 个不切分，42 个有两个叶，5 个有三个叶。247 个闭叶的证书中，219 个给某对点的严格距离矛盾，10 个给 \(0\le-1\) 或更强的线性矛盾，18 个落入引理 2 的刚性邻域。后者恢复的标准构型在 \(x\in[0,5]\) 中有六点；反射或换轴带回相应见证。电子表的 18,894 行只用初始界和分支界、由距离约束确定符号、割线、非负有理组合和终止检验。中行、外列等的归约见随附五点证明。
+\item
+  \textbf{含空格。} 对规范角空的 16 种斜向，共顶点先去掉 13 种；余下三种对纵、横两条相邻双点链使用同一余量估计，再用一对跨链点排除。规范边中空的 16 种中，共顶点去掉 12 种，两种被双点链排除，其余两种互为镜像；在其中一支，两点的横坐标被钉在 \(5\)，与左侧已有的四点同属 \([0,5]\)。中心空时，14 种碰撞，余下两个斜向围成一对互为反射的四步环路。由环路约束只需考虑两种交替情形，分别把六点钉入 \(x\in[0,5]\) 或 \(y\in[10,15]\)。这三个局部证明使用各自的点号；将局部点号嵌回本节所用的九格内十二个点的规范编号的映射，列在随附的最终归约报告中。
+\end{itemize}
+
+这样得到不附加标签假设的闭条带命题。下面说明为什么\textbf{取得条带之后}才可推出唯一性。必要时换轴，设六个横坐标在 \([a,a+5+\delta]\) 中，\(\delta=1/6000\)。
+
+首先有一个对 \(0\le\eta\le1/100\) 通用的估计：在宽 \(5+\eta\) 的竖带中把六点从低到高排列，相邻纵距至少为 \(3-2\eta\)，因为 \((5+\eta)^2+(3-2\eta)^2\le34\)。总高度至多 \(15\)，故每个纵距至多 \(3+8\eta\)，第 \(k\) 个高度距 \(3k\) 至多 \(10\eta\)（从上下端各累加下界，\(k=0,\ldots,5\)）。因 \((3+8\eta)^2+(5-6\eta)^2\le34\)，相邻横距至少为 \(5-6\eta\)。故六点在带的两边交替出现，距相应参考竖线 \(a\) 或 \(a+5\) 至多 \(7\eta\)。
+
+取 \(\eta=\delta\)。每条参考竖线上对应三个高度：一组接近 \(0,6,12\)，一组接近 \(3,9,15\)。任一额外点都能在每组找到一个纵距至多 \(3+10\delta\) 的点。由 \((5-7\delta)^2+(3+10\delta)^2<34\)，额外点与两条参考线的横距均至少为 \(5-14\delta\)。所以它只能在左边 \(x\le a-5+14\delta\)，或在右边 \(x\ge a+10-14\delta\)。由六点横跨度至少为 \(5\) 及墙界，\(-\delta\le a\le10\)。若额外六点全在右边，其跨度下界给 \(a\le14\delta\)；全在左边给 \(a\ge10-14\delta\)；两边都有点则由墙界得 \(|a-5|\le14\delta\)。逐支代入上式和已选六点的 \(7\delta\) 界，所有点都满足 \(x\le5+1/250\) 或 \(x\ge10-1/250\)。
+
+将两个外带各分成六个高 \(5/2\) 的矩形，分界线上的点只分配给其中一个矩形。即使取闭包，每个矩形的对角线平方也至多为 \((5+1/250)^2+(5/2)^2<34\)，因而各容纳至多一点。十二个点分配到十二块中，故恰好每块一点。两侧各用上面的交替估计，取 \(\eta=1/250\)，右边从右墙量起。若同一高度层两侧都取靠内的点，其距离平方至多为 \((5+14/250)^2+(20/250)^2<34\)；故两侧的交替次序相互确定。每个坐标距 \(Q\) 或其镜像中的相应坐标至多 \(\max(7/250,10/250)<1/20\)，由引理 2 得精确重合。
+
+于是在边长为一的圆心正方形中最优最短距离为 \(m=\sqrt{34}/15\)；严格大于此值的配置也满足闭下界，却不可能与含接触边的 \(Q\) 全等。圆半径为 \(r\) 时，圆心可用正方形的边长为 \(1-2r\)，将其归一化到边长一，可行性要求 \(2r/(1-2r)\le m\)。适当缩放的 \(Q\) 取得等号，故已知最优半径为
+
+\[ r_* = \frac{\sqrt{34}}{2(15+\sqrt{34})}. \]
+
+\subsection{7　历史结果与本证明的贡献}\label{ux5386ux53f2ux7ed3ux679cux4e0eux672cux8bc1ux660eux7684ux8d21ux732e}
+
+Peikert、Würtz、Monagan、de Groot 在 1991 年苏黎世会议的论文（1992 年出版，{[}1{]}）报告这一系列最优堆积。Würtz、Monagan、Peikert 在回顾 {[}2, p. 36, 图 3{]} 中指出，\(n=12\) 的最优构型为菱形，按圆心正方形归一化的最优最小间距约为 \(0.388730\)。Peikert {[}3, §6{]} 给出了唯一性和精确值 \(m_{12}=\sqrt{34}/15\)。
+
+\textbf{十二圆的原始计算记录。} Peikert {[}3, p. 17{]} 将此前缺失的若干最优性证明追溯到 1991 年的工作，并指出除 \(n=17,19\) 外，这些候选堆积在证明之前已经有人提出。该文 p. 19 表 1 的十二圆一行给出可行下界 \(0.3887301\)，粗分 \(4\times4\) 个矩形，最细网格 \(1024\times1024\)；按占用码消去对称后，267 个情形只剩 1 个。这一阶段报告用时 13 CPU 秒。p. 21 表 2 指明留下的是第 165 号，其他难消去的情形一栏标为横线；所得误差圆半径为 \(0.00005\)，用于唯一性验证且经试验成功的起始半径为 \(0.01\)。后者是试验验证过的半径，不是最优临界半径。p. 24 第 6 节明确陈述十二圆的最优堆积唯一，p. 25 直接列出 \(m_{12}=\sqrt{34}/15\)。这些数用的是\textbf{单位圆心正方形和欧氏误差圆}；本文引理 2 用边长 15 和逐坐标最大误差，阈值不能直接作数字比较。
+
+\textbf{两种证明在哪里分开。} 下表的方法细节出自原作者发表的说明 {[}2, 3{]}。其中有的示意图取 \(n=10\) 或 \(14\)，不能移作十二圆的运行数据。
+
+\textbf{表 4　原作者的证明与本文证明的比较}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.41}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.41}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+问题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Peikert 等人的路线
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本文的十二点路线
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+从何处起步？ & 先用数值优化获得很好的可行下界，然后证明没有更优构型；寻找候选本身不充当上界证明。{[}2, p. 37, Step 1{]} & 以可直接核对的 \(Q\) 给出精确阈值 \(34\)；对达到阈值的\textbf{任意}闭配置证明六点定位。 \\
+枚举什么？ & 将点正方形铺成直径受阈值控制的小瓦片，枚举满瓦片的选择，跳过对称像，再细分为活动小格。{[}2, pp. 37--38, Step 2 及图 4--5{]} & 固定三乘三粗格，允许同格两点，用行列点数与双点斜向编码；无空格支按共享顶点和正方形对称化为表 1。 \\
+如何对待边界？ & 粗矩形及细格均取闭集，作者明确接受同一配置可能属多个占用码。{[}3, pp. 19--20{]} & 首次分带用半开约定使每个点只分配给一格；证明只用闭角盒，反射运输标签，切分等号归入两侧。 \\
+如何排除连续区域？ & 从一个瓦片所有仍活跃的小格出发，若另一瓦片的某个小格与这些活动小格逐一不相容，便删去它；迭代、细分，必要时分割子问题。{[}2, pp. 37--38, 图 5--7{]} & 以有向点差为未知量，三角相加、距离定号、二次割线和非负有理组合推导新上界。矛盾有明确点对或负的自身投影；存活时交付的是具体六点与区间。 \\
+小邻域怎样变成等号？ & 从候选位置的误差圆域出发，用直线削去不可能区域；若所有固定圆心的剩余区域都进入同一比例 \(q<1\) 的缩小圆域，缩放后重复切割，得唯一性。{[}2, pp. 38--39, 图 8--9{]} & 正文用反射接触链得到 \(r\le20r^2\)，只需一次进入 \(r<1/20\)。Lean 用替代证书先取得宽 \(W\) 的条带，再由条件唯一性把\textbf{同一组六点}收紧到宽 \(5\)。 \\
+读者复核什么？ & {[}3, pp. 22--24{]} 明确要求用有理算术避免验证切线时的舍入错误，并证明切线按比例缩小后仍合法。{[}2, p. 39{]} 的 Maple 多项式演算以 \(n=10\) 为例。 & 正文给出确定次序的整数递推；随文另存 Lean 内核检查的整数表、无遗漏分类和公理／导入日志。两种计算都可重做。 \\
+\end{longtable}
+}
+
+已知的最优性与唯一性也能推出六点条带的存在。达到间距阈值的配置经重编号后是菱形构型在正方形对称下的像，而 \(Q\) 中横坐标取 \(0,5\) 的六点已给出条带。本文给出一条独立的、针对十二点的证明路线，先从粗格点数、斜向和点间距直接推出具名的六点定位，再由条件刚性导出已知的最优值和唯一性。具体贡献包括等号边界下的格局分类、七类有向格局的有理界、十五条反射接触边的显式刚性估计，以及与全局结论衔接的 Lean 形式化。对称约化、区域消去和局部刚性在原作中已有先例。本文的有限有理递推使用这七个方向的固定分支和轮数，给出的规模数据仅描述这份十二点证明，不作算法复杂度或运行速度的比较。随附源码也保存了本项目较早使用 250 棵证书树的证明，本文的形式化依赖链独立于这些树。
+
+\subsection{附录　正文递推、Lean 证明与复现入口}\label{ux9644ux5f55-ux6b63ux6587ux9012ux63a8lean-ux8bc1ux660eux4e0eux590dux73b0ux5165ux53e3}
+
+\textbf{正文计算。} 引理 3 取 \(H=1000\)。A3、A4 按 \(h,v\) 的大小归约，B1 在 \(x_6=8\) 闭切分。有理递推的八个终点由随附的 Python 复核器重算。存活分支先取得逐坐标误差界 \(R/H\)，再用引理 2 定出精确坐标。引理 3 的轮数和 \(R\) 属于这一路线。
+
+\textbf{Lean 证书。} Lean 检查 A1、A2 的余量论证、B2 和 B3 的局部几何，以及第八代表的对侧夹逼。对 A3、A4、B1，内核检查证明同一无空格条带结论的替代证书。A3 按 \(x_4\le3/2\) 或 \(x_4\ge3/2\) 切分，A4 按 \(x_1\le7\) 或 \(x_1\ge7\) 切分，B1 使用单支。依 A3 两支、A4 两支、B1 的次序，比例 \(120000\) 的五份表分别用 \(7,7,7,6,15\) 轮，给出指定六点在对应轴上放大坐标上界的最大值 \(600001,600005,600001,600008,600001\)，均小于 \(120000W=600020\)。五表的坐标轴及点集依次为 \((x,S),(y,U),(x,S),(y,V),(x,S)\)。先得到宽度至多为 \(W\) 的条带，再用条件唯一性得到整数坐标，把同一组六点收紧到宽 \(5\)。这些切分与上界对应 Lean 自己的证书，引理 3 及第八代表的小格计算由独立复核器检查。
+
+\subsubsection{A.1　局部结论与验证方式}\label{a.1-ux5c40ux90e8ux7ed3ux8bbaux4e0eux9a8cux8bc1ux65b9ux5f0f}
+
+以下两表用前缀缩写节省篇幅：\texttt{T}、\texttt{G}、\texttt{S} 分别代表 \texttt{PackingResearch.Twelve}、\texttt{PackingResearch.Twelve.BottomGrid}、\texttt{PackingResearch.Twelve.StripResearch}，不是 Lean 中的别名。只列文件名的 Lean 源文件均在 \texttt{PackingResearch/} 下。
+
+\textbf{表 5　局部结论的验证入口}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.19}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.37}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.44}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+正文结论
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+声明或复核程序
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+证明方法与来源
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1、A2 不可能 & \texttt{G.\allowbreak{}sevenA1\_\allowbreak{}impossible}; \texttt{G.\allowbreak{}sevenA2\_\allowbreak{}impossible} & 第 5 节的共同余量论证；\texttt{TwelveSevenA12.\allowbreak{}lean}。 \\
+A3：六点原编号 & \texttt{G.\allowbreak{}sevenA3\_\allowbreak{}bands} & 在 \(x_4=3/2\) 处闭切分，两份证书；\texttt{TwelveSeven.\allowbreak{}lean}。 \\
+A4：六点原编号 & \texttt{G.\allowbreak{}sevenA4\_\allowbreak{}bands} & 在 \(x_1=7\) 处闭切分，两份证书；\texttt{TwelveSeven.\allowbreak{}lean}。 \\
+B1：六点原编号 & \texttt{G.\allowbreak{}sevenB1\_\allowbreak{}band} & 一份证书，不在 \(x_6=8\) 处切分；\texttt{TwelveSeven.\allowbreak{}lean}。 \\
+B2 不可能；B3 上条带 & \texttt{G.\allowbreak{}sevenB2\_\allowbreak{}impossible}; \texttt{G.\allowbreak{}sevenB3\_\allowbreak{}band} & 分别直接证明几何矛盾和条带定位；\texttt{TwelveSevenB23.\allowbreak{}lean}。 \\
+第八代表不可能 & \texttt{S.\allowbreak{}no\_\allowbreak{}empty\_\allowbreak{}cs5\_\allowbreak{}impossible}; \texttt{G.\allowbreak{}SevenSymmetry.\allowbreak{}eighth} & 四点障碍及点号映射；\texttt{TwelveStripHand.\allowbreak{}lean}、\texttt{SevenBatchGeometry.\allowbreak{}lean}。第 2 节的百个小格另由 Python 检验。 \\
+引理 3 的八个终值 & \texttt{verify/\allowbreak{}verify\_\allowbreak{}n12\_\allowbreak{}seven.\allowbreak{}py} 中的 \texttt{solve} 和 \texttt{EXPECTED} & Python 在 \(H=1000\) 下作精确整数复算；此递推不对应 Lean 声明。 \\
+\end{longtable}
+}
+
+五份 Lean 数据文件为 \texttt{TwelveSevenA3LBounds.lean}、\texttt{TwelveSevenA3RBounds.lean}、\texttt{TwelveSevenA4LBounds.lean}、\texttt{TwelveSevenA4RBounds.lean} 和 \texttt{TwelveSevenB1Bounds.lean}；共同的检验规则见 \texttt{TwelveSevenBounds.lean}。取等构型与全局归约分别构建。导入 \texttt{PackingResearch.TwelveSevenWitnesses} 后，\texttt{G.SevenWitness} 下的 \texttt{a3\_attains}、\texttt{a4\_attains}、\texttt{b1\_attains}、\texttt{b3\_attains} 分别给出四个可实现代表的见证，均见 \texttt{TwelveSevenWitnesses.lean}。
+
+\subsubsection{A.2　第 6 节全局证明的依赖项}\label{a.2-ux7b2c-6-ux8282ux5168ux5c40ux8bc1ux660eux7684ux4f9dux8d56ux9879}
+
+\textbf{表 6　全局归约及其辅助结果}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.42}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.36}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+正文结论
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean 声明
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+源文件
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+九点矩形引理；L 形障碍 & \texttt{T.\allowbreak{}nine\_\allowbreak{}in\_\allowbreak{}15x10\_\allowbreak{}has\_\allowbreak{}six\_\allowbreak{}in\_\allowbreak{}half}; \texttt{T.\allowbreak{}no\_\allowbreak{}L\_\allowbreak{}triple\_\allowbreak{}2x2} & \texttt{TwelveFiveHand.\allowbreak{}lean} \\
+全部 195 个底行代表 & \texttt{G.\allowbreak{}all\_\allowbreak{}bottom\_\allowbreak{}grid\_\allowbreak{}representatives\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandBottomCases.\allowbreak{}lean} \\
+底行代表覆盖所有可行编码 & \texttt{G.\allowbreak{}admissible\_\allowbreak{}bottom\_\allowbreak{}grids\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandBottomCoverage.\allowbreak{}lean} \\
+某行或某列至少五点 & \texttt{T.\allowbreak{}five\_\allowbreak{}grid\_\allowbreak{}lines\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveFiveHandReduction.\allowbreak{}lean} \\
+归约至每行每列各四点 & \texttt{G.\allowbreak{}four\_\allowbreak{}grid\_\allowbreak{}reduction} & \texttt{TwelveFiveHandReduction.\allowbreak{}lean} \\
+含空格的点数与有向编码 & \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}population\_\allowbreak{}of\_\allowbreak{}empty}; \texttt{G.\allowbreak{}EmptyGrid.\allowbreak{}oriented\_\allowbreak{}of\_\allowbreak{}empty} & \texttt{TwelveEmptyPopulation.\allowbreak{}lean}; \texttt{TwelveEmptyClassification.\allowbreak{}lean} \\
+含空格的全部斜向 & \texttt{G.\allowbreak{}empty\_\allowbreak{}four\_\allowbreak{}force\_\allowbreak{}strip} & \texttt{TwelveEmptyFour.\allowbreak{}lean} \\
+无空格的 48 个编码：宽度界 \(W\) 与 \(5\) & \texttt{G.\allowbreak{}nonempty\_\allowbreak{}four\_\allowbreak{}force\_\allowbreak{}strip}; \texttt{G.\allowbreak{}nonempty\_\allowbreak{}four\_\allowbreak{}force\_\allowbreak{}five} & \texttt{TwelveSevenNonempty.\allowbreak{}lean} \\
+局部刚性；给定条带后的唯一性 & \texttt{T.\allowbreak{}local\_\allowbreak{}unique}; \texttt{T.\allowbreak{}one\_\allowbreak{}strip\_\allowbreak{}unique} & \texttt{Twelve.\allowbreak{}lean}; \texttt{TwelveLocalization.\allowbreak{}lean} \\
+无条件的闭条带，宽度至多 \(W\) & \texttt{S.\allowbreak{}closed\_\allowbreak{}strip\_\allowbreak{}claim\_\allowbreak{}hand} & \texttt{TwelveStripFinal.\allowbreak{}lean} \\
+最优半径；在对称和重编号意义下的唯一性 & \texttt{S.\allowbreak{}twelve\_\allowbreak{}optimal\_\allowbreak{}from\_\allowbreak{}hand}; \texttt{S.\allowbreak{}twelve\_\allowbreak{}unique\_\allowbreak{}from\_\allowbreak{}hand} & \texttt{TwelveStripFinal.\allowbreak{}lean} \\
+\end{longtable}
+}
+
+三种规范空格位置分别由 \texttt{G.EmptyGrid.corner\_empty\_adapter}、\texttt{G.EmptyGrid.edge\_empty\_adapter}、\texttt{G.EmptyGrid.center\_empty\_adapter} 处理，均见 \texttt{TwelveEmptyAdapters.lean}：第一项排除角空；第二项给出竖条带；第三项给出某一轴上的条带。全局归约先证明条带存在，再以条件刚性推出唯一性，不调用项目早期依赖 250 棵证书树的全局唯一性证明。
+
+\subsubsection{A.3　固定版本与复现命令}\label{a.3-ux56faux5b9aux7248ux672cux4e0eux590dux73b0ux547dux4ee4}
+
+配套文件 \texttt{N12-proof.bundle} 是可独立克隆的 Git 仓库，含源码、证书数据和审计程序。进入此文件所在目录，执行：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{git clone ./N12{-}proof.bundle N12{-}proof}
+\NormalTok{cd N12{-}proof}
+\NormalTok{git checkout {-}{-}detach 4d26a62621eda29b651a399cba445e719aad9f79}
+\NormalTok{python verify\_all.py}
+\end{Highlighting}
+\end{Shaded}
+
+环境为 Python 3.10 或以上版本、Git、elan，且 Lake 可从命令行调用。\texttt{lean-toolchain} 指定 Lean \textbf{4.24.0}；mathlib 为 \textbf{v4.24.0}，提交为 \texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}。\texttt{lake-manifest.json} 锁定九项依赖的具体修订。首次下载工具链与依赖需要联网。若使用相应的 mathlib 预编译缓存，可在克隆目录运行 \texttt{lake\ exe\ cache\ get}，再执行验证。
+
+最后一条命令依次复算第 4 节的递推、检验底行 195 个代表的证书（247 个闭分支、18,894 行），再运行八条 Lean 验收命令。前两项仅用 Python 标准库，可单独运行。Lean 阶段构建最终模块、单独编译入口文件、检查公理报告；实际导入的项目模块等记录见 \texttt{evidence/n12\_strip\_final/result.json} 及同目录的审计日志。Lean 验收通过对应上述形式化声明；引理 3 的停止轮数及终值由第一项整数复核给出。
+
+\subsection{参考文献}\label{ux53c2ux8003ux6587ux732e}
+
+{[}1{]} Peikert R, Würtz D, Monagan M, de Groot C. Packing circles in a square: a review and new results{[}A{]}. In: Kall P, ed. \emph{System Modelling and Optimization}{[}C{]}. Lecture Notes in Control and Information Sciences, vol. 180. Berlin, Heidelberg: Springer, 1992: 45--54. \href{https://doi.org/10.1007/BFb0113271}{DOI: 10.1007/BFb0113271}.
+
+{[}2{]} Würtz D, Monagan M, Peikert R. The history of packing circles in a square{[}J{]}. \emph{MapleTech}, Special Issue: \emph{Maple in Mathematics and the Sciences}, 1994: 35--42. \href{https://www.cecm.sfu.ca/personal/monaganm/papers/CirclePacking.pdf}{作者公开扫描件}（引文按原刊页码）。
+
+{[}3{]} Peikert R. Dichteste Packungen von gleichen Kreisen in einem Quadrat{[}J{]}. \emph{Elemente der Mathematik}, 1994, 49(1): 16--26. \href{https://doi.org/10.5169/seals-45416}{DOI: 10.5169/seals-45416}.
+
+\end{document}
